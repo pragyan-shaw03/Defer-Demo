@@ -1,0 +1,380 @@
+<!-- Angular @defer Demo - Simple Home Page -->
+<div class="container-fluid">
+  <!-- Hero Section -->
+  <div class="hero-section text-center">
+    <div class="container">
+      <h1 class="display-4 fw-bold mb-4">🚀 Welcome to Angular &#64;defer Demo</h1>
+      <p class="lead mb-4">
+        Explore all Angular &#64;defer trigger types with live examples and heavy components.
+        See how deferred loading improves performance by loading content only when needed.
+      </p>
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <div class="alert alert-light">
+            <strong>💡 What you'll see:</strong> Each trigger type demonstrates when and how components load.
+            Heavy components (charts, comments, ads, data tables) are deferred until their trigger conditions are met.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Trigger Demos Grid -->
+    <div class="row">
+      <!-- 1. On Idle (Default) -->
+      <div class="col-lg-6 mb-4">
+        <div class="card h-100 trigger-card">
+          <div class="card-header bg-primary text-white">
+            <h5 class="card-title mb-0">
+              <span class="badge bg-light text-primary me-2">1</span>
+              on idle (Default)
+            </h5>
+          </div>
+          <div class="card-body">
+            <p class="card-text small text-muted">{{ getTriggerDescription('idle') }}</p>
+
+            <div class="code-block mb-3">
+              <pre><code>&#64;defer {{'{'}}
+  &lt;app-heavy-component /&gt;
+{{'}'}}</code></pre>
+            </div>
+
+            <button
+              class="btn btn-primary mb-3"
+              (click)="toggleDemo('idle')">
+              {{ activeDemos.idle ? 'Hide' : 'Show' }} Idle Demo
+            </button>
+
+            @if (activeDemos.idle) {
+              <div class="demo-container">
+                @defer {
+                  <app-large-chart />
+                } @placeholder {
+                  <div class="placeholder-content">
+                    <div class="loading-spinner me-2"></div>
+                    <span>Will load when browser is idle...</span>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. On Immediate -->
+      <div class="col-lg-6 mb-4">
+        <div class="card h-100 trigger-card">
+          <div class="card-header bg-success text-white">
+            <h5 class="card-title mb-0">
+              <span class="badge bg-light text-success me-2">2</span>
+              on immediate
+            </h5>
+          </div>
+          <div class="card-body">
+            <p class="card-text small text-muted">{{ getTriggerDescription('immediate') }}</p>
+
+            <div class="code-block mb-3">
+              <pre><code>&#64;defer (on immediate) {{'{'}}
+  &lt;app-heavy-component /&gt;
+{{'}'}}</code></pre>
+            </div>
+
+            <button
+              class="btn btn-success mb-3"
+              (click)="toggleDemo('immediate')">
+              {{ activeDemos.immediate ? 'Hide' : 'Show' }} Immediate Demo
+            </button>
+
+            @if (activeDemos.immediate) {
+              <div class="demo-container">
+                @defer (on immediate) {
+                  <app-comments />
+                } @placeholder {
+                  <div class="placeholder-content">
+                    <div class="loading-spinner me-2"></div>
+                    <span>Loading immediately...</span>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. On Timer -->
+      <div class="col-lg-6 mb-4">
+        <div class="card h-100 trigger-card">
+          <div class="card-header bg-warning text-dark">
+            <h5 class="card-title mb-0">
+              <span class="badge bg-dark text-warning me-2">3</span>
+              on timer(3s)
+            </h5>
+          </div>
+          <div class="card-body">
+            <p class="card-text small text-muted">{{ getTriggerDescription('timer') }}</p>
+
+            <div class="code-block mb-3">
+              <pre><code>&#64;defer (on timer(3s)) {{'{'}}
+  &lt;app-heavy-component /&gt;
+{{'}'}}</code></pre>
+            </div>
+
+            <button
+              class="btn btn-warning mb-3"
+              (click)="toggleDemo('timer')">
+              {{ activeDemos.timer ? 'Hide' : 'Show' }} Timer Demo
+            </button>
+
+            @if (activeDemos.timer) {
+              <div class="demo-container">
+                @defer (on timer(3s)) {
+                  <app-ads-widget />
+                } @placeholder {
+                  <div class="placeholder-content">
+                    <div class="loading-spinner me-2"></div>
+                    <span>Will load in 3 seconds...</span>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. On Interaction -->
+      <div class="col-lg-6 mb-4">
+        <div class="card h-100 trigger-card">
+          <div class="card-header bg-info text-white">
+            <h5 class="card-title mb-0">
+              <span class="badge bg-light text-info me-2">4</span>
+              on interaction
+            </h5>
+          </div>
+          <div class="card-body">
+            <p class="card-text small text-muted">{{ getTriggerDescription('interaction') }}</p>
+
+            <div class="code-block mb-3">
+              <pre><code>&#64;defer (on interaction(button)) {{'{'}}
+  &lt;app-heavy-component /&gt;
+{{'}'}}</code></pre>
+            </div>
+
+            <button
+              class="btn btn-info mb-3"
+              (click)="toggleDemo('interaction')">
+              {{ activeDemos.interaction ? 'Hide' : 'Show' }} Interaction Demo
+            </button>
+
+            @if (activeDemos.interaction) {
+              <div class="demo-container">
+                <div class="mb-3">
+                  <button
+                    #interactionButton
+                    class="btn btn-outline-info"
+                    (click)="onInteractionTrigger()">
+                    🖱️ Click me to trigger loading
+                  </button>
+                </div>
+
+                @defer (on interaction(interactionButton)) {
+                  <app-data-table />
+                } @placeholder {
+                  <div class="placeholder-content">
+                    <div class="text-center p-3 border rounded">
+                      <span>👆 Click the button above to load content</span>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. On Hover -->
+      <div class="col-lg-6 mb-4">
+        <div class="card h-100 trigger-card">
+          <div class="card-header bg-secondary text-white">
+            <h5 class="card-title mb-0">
+              <span class="badge bg-light text-secondary me-2">5</span>
+              on hover
+            </h5>
+          </div>
+          <div class="card-body">
+            <p class="card-text small text-muted">{{ getTriggerDescription('hover') }}</p>
+
+            <div class="code-block mb-3">
+              <pre><code>&#64;defer (on hover(hoverTarget)) {{'{'}}
+  &lt;app-heavy-component /&gt;
+{{'}'}}</code></pre>
+            </div>
+
+            <button
+              class="btn btn-secondary mb-3"
+              (click)="toggleDemo('hover')">
+              {{ activeDemos.hover ? 'Hide' : 'Show' }} Hover Demo
+            </button>
+
+            @if (activeDemos.hover) {
+              <div class="demo-container">
+                <div
+                  #hoverTarget
+                  class="hover-trigger-area mb-3"
+                  (mouseenter)="onHoverTrigger()">
+                  <div class="text-center p-4 border rounded bg-light">
+                    <span>🖱️ Hover over this area to trigger loading</span>
+                  </div>
+                </div>
+
+                @defer (on hover(hoverTarget)) {
+                  <app-large-chart />
+                } @placeholder {
+                  <div class="placeholder-content">
+                    <div class="text-center p-3 border rounded">
+                      <span>👆 Hover over the area above to load content</span>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. On Viewport -->
+      <div class="col-lg-6 mb-4">
+        <div class="card h-100 trigger-card">
+          <div class="card-header bg-danger text-white">
+            <h5 class="card-title mb-0">
+              <span class="badge bg-light text-danger me-2">6</span>
+              on viewport
+            </h5>
+          </div>
+          <div class="card-body">
+            <p class="card-text small text-muted">{{ getTriggerDescription('viewport') }}</p>
+
+            <div class="code-block mb-3">
+              <pre><code>&#64;for (item of items; track item.id) {{'{'}}
+  &lt;div #itemRow&gt;
+    &#64;defer (on viewport(itemRow)) {{'{'}}
+      &lt;app-item-component /&gt;
+    {{'}'}}</code></pre>
+            </div>
+
+            <button
+              class="btn btn-danger mb-3"
+              (click)="toggleDemo('viewport')">
+              {{ activeDemos.viewport ? 'Hide' : 'Show' }} Viewport Demo
+            </button>
+
+            @if (activeDemos.viewport) {
+              <div class="demo-container">
+                <div class="mb-3">
+                  <p class="small text-muted">Each comment row loads individually when it scrolls into view:</p>
+                  <button class="btn btn-outline-danger btn-sm" (click)="scrollToViewport()">
+                    📍 Scroll to Viewport Demo
+                  </button>
+                </div>
+
+                <!-- Spacer to push content below fold -->
+                <div style="height: 400px;" class="d-flex align-items-center justify-content-center bg-light border rounded">
+                  <div class="text-center">
+                    <h5>📜 Scroll down to see individual comment rows load</h5>
+                    <p class="text-muted">Each comment has its own viewport trigger</p>
+                  </div>
+                </div>
+
+                <div #viewportTarget class="viewport-target mt-4">
+                  @defer (on viewport(viewportTarget)) {
+                    <app-viewport-comments />
+                  } @placeholder {
+                    <div class="placeholder-content">
+                      <div class="text-center p-4 border rounded bg-info text-white">
+                        <span>📍 Viewport comments will load when this area enters the viewport</span>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. When Condition -->
+      <div class="col-lg-6 mb-4">
+        <div class="card h-100 trigger-card">
+          <div class="card-header bg-dark text-white">
+            <h5 class="card-title mb-0">
+              <span class="badge bg-light text-dark me-2">7</span>
+              when condition
+            </h5>
+          </div>
+          <div class="card-body">
+            <p class="card-text small text-muted">{{ getTriggerDescription('conditional') }}</p>
+
+            <div class="code-block mb-3">
+              <pre><code>&#64;defer (when showConditionalContent) {{'{'}}
+  &lt;app-heavy-component /&gt;
+{{'}'}}</code></pre>
+            </div>
+
+            <button
+              class="btn btn-dark mb-3"
+              (click)="toggleDemo('conditional')">
+              {{ activeDemos.conditional ? 'Hide' : 'Show' }} Conditional Demo
+            </button>
+
+            @if (activeDemos.conditional) {
+              <div class="demo-container">
+                <div class="mb-3">
+                  <div class="form-check form-switch">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      id="conditionalToggle"
+                      [checked]="showConditionalContent"
+                      (change)="toggleConditionalContent()">
+                    <label class="form-check-label" for="conditionalToggle">
+                      Enable conditional loading (showConditionalContent = {{ showConditionalContent }})
+                    </label>
+                  </div>
+                </div>
+
+                @defer (when showConditionalContent) {
+                  <app-ads-widget />
+                } @placeholder {
+                  <div class="placeholder-content">
+                    <div class="text-center p-3 border rounded">
+                      <span>👆 Toggle the switch above to load content conditionally</span>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="row mt-5">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-body text-center">
+            <h5 class="card-title">🎉 That's All!</h5>
+            <p class="card-text text-muted">
+              You've seen all Angular &#64;defer trigger types in action. Each heavy component
+              (charts, comments, ads, data tables) loads only when its trigger condition is met,
+              improving initial page load performance.
+            </p>
+            <small class="text-muted">
+              Built with Angular 19+ • Bootstrap 5 • ❤️
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
