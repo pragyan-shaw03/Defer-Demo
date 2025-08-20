@@ -2,6 +2,15 @@
 
 A simple, focused demo application showcasing Angular 19+ `@defer` blocks with all trigger types. This application demonstrates how deferred loading improves performance by loading heavy components only when needed.
 
+## 🔀 Two Versions for Performance Comparison
+
+This repository contains two branches for comprehensive performance analysis:
+
+- **`deferred`** - Uses @defer blocks for lazy loading (recommended)
+- **`non-deferred`** - Loads all components immediately (for comparison)
+
+Switch between branches to see the dramatic performance difference!
+
 ## 🎯 Features
 
 - **All @defer Trigger Types**: Complete demonstrations of idle, immediate, timer, interaction, hover, viewport, and conditional triggers
@@ -148,11 +157,51 @@ npm run build:stats
 npm run analyze
 ```
 
-### Bundle Results
-The build shows excellent @defer implementation:
-- **Initial bundle**: 519.52 kB (includes Bootstrap and main app)
-- **Heavy components**: Split into separate lazy chunks (2.56-6.76 kB each)
-- **Performance**: Components load instantly when defer conditions are met
+### Bundle Results Comparison
+
+#### Deferred Version (Branch: `deferred`)
+- **Initial bundle**: 519.71 kB
+- **Main JS**: 91.47 kB
+- **Heavy components**: Split into 5 lazy chunks (2.45-6.64 kB each)
+- **Total lazy chunks**: 23.45 kB
+
+#### Non-Deferred Version (Branch: `non-deferred`)
+- **Initial bundle**: 523.15 kB
+- **Main JS**: 254.52 kB (178% larger!)
+- **Heavy components**: All included in main bundle
+- **Lazy chunks**: None
+
+**Result**: @defer reduces initial JavaScript by 178% (163 kB savings)
+
+## 🔀 Branch Comparison Guide
+
+### Switch Between Versions
+```bash
+# Switch to deferred version (recommended)
+git checkout deferred
+npm run build
+
+# Switch to non-deferred version (for comparison)
+git checkout non-deferred
+npm run build
+```
+
+### Performance Analysis
+```bash
+# Generate detailed bundle stats
+npm run build:stats
+
+# Analyze bundle composition
+npm run analyze
+```
+
+### Compare Results
+1. **Bundle Size**: Compare build outputs between branches
+2. **Network Performance**: Use Chrome DevTools Network tab
+3. **Core Web Vitals**: Run Lighthouse audits on both versions
+4. **User Experience**: Test loading behavior on slow networks
+
+See `PERFORMANCE_ANALYSIS.md` for detailed comparison results.
 
 ## 🧪 Testing
 
