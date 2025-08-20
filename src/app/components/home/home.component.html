@@ -39,22 +39,8 @@
 &lt;app-heavy-component /&gt;</code></pre>
             </div>
 
-            <button
-              class="btn btn-primary mb-3"
-              (click)="toggleDemo('idle')">
-              {{ activeDemos.idle ? 'Hide' : 'Show' }} Idle Demo
-            </button>
-
             <div class="demo-container">
-              @if (activeDemos.idle) {
-                <app-large-chart />
-              } @else {
-                <div class="placeholder-content">
-                  <div class="text-center p-3 border rounded text-muted">
-                    <span>👆 Click "Show Idle Demo" above to show component (loads immediately)</span>
-                  </div>
-                </div>
-              }
+              <app-large-chart />
             </div>
           </div>
         </div>
@@ -77,22 +63,8 @@
 &lt;app-heavy-component /&gt;</code></pre>
             </div>
 
-            <button
-              class="btn btn-success mb-3"
-              (click)="toggleDemo('immediate')">
-              {{ activeDemos.immediate ? 'Hide' : 'Show' }} Immediate Demo
-            </button>
-
             <div class="demo-container">
-              @if (activeDemos.immediate) {
-                <app-comments />
-              } @else {
-                <div class="placeholder-content">
-                  <div class="text-center p-3 border rounded text-muted">
-                    <span>👆 Click "Show Immediate Demo" above to show component (loads immediately)</span>
-                  </div>
-                </div>
-              }
+              <app-comments />
             </div>
           </div>
         </div>
@@ -115,22 +87,8 @@
 &lt;app-heavy-component /&gt;</code></pre>
             </div>
 
-            <button
-              class="btn btn-warning mb-3"
-              (click)="toggleDemo('timer')">
-              {{ activeDemos.timer ? 'Hide' : 'Show' }} Timer Demo
-            </button>
-
             <div class="demo-container">
-              @if (activeDemos.timer) {
-                <app-ads-widget />
-              } @else {
-                <div class="placeholder-content">
-                  <div class="text-center p-3 border rounded text-muted">
-                    <span>👆 Click "Show Timer Demo" above to show component (loads immediately)</span>
-                  </div>
-                </div>
-              }
+              <app-ads-widget />
             </div>
           </div>
         </div>
@@ -153,33 +111,14 @@
 &lt;app-heavy-component /&gt;</code></pre>
             </div>
 
-            <button
-              class="btn btn-info mb-3"
-              (click)="toggleDemo('interaction')">
-              {{ activeDemos.interaction ? 'Hide' : 'Show' }} Interaction Demo
-            </button>
-
             <div class="demo-container">
               <div class="mb-3">
-                <button
-                  class="btn"
-                  [class.btn-outline-info]="activeDemos.interaction"
-                  [class.btn-outline-secondary]="!activeDemos.interaction"
-                  [disabled]="!activeDemos.interaction"
-                  (click)="onInteractionTrigger()">
-                  🖱️ {{ activeDemos.interaction ? 'Component loads immediately (no interaction needed)' : 'Enable Interaction Demo first' }}
+                <button class="btn btn-outline-info" (click)="onInteractionTrigger()">
+                  🖱️ Component loads immediately (no interaction needed)
                 </button>
               </div>
 
-              @if (activeDemos.interaction) {
-                <app-data-table />
-              } @else {
-                <div class="placeholder-content">
-                  <div class="text-center p-3 border rounded text-muted">
-                    <span>👆 Click "Show Interaction Demo" above to show component (loads immediately)</span>
-                  </div>
-                </div>
-              }
+              <app-data-table />
             </div>
           </div>
         </div>
@@ -202,36 +141,14 @@
 &lt;app-heavy-component /&gt;</code></pre>
             </div>
 
-            <button
-              class="btn btn-secondary mb-3"
-              (click)="toggleDemo('hover')">
-              {{ activeDemos.hover ? 'Hide' : 'Show' }} Hover Demo
-            </button>
-
             <div class="demo-container">
-              <div
-                class="hover-trigger-area mb-3"
-                [class.bg-light]="activeDemos.hover"
-                [class.bg-secondary]="!activeDemos.hover"
-                (mouseenter)="onHoverTrigger()">
+              <div class="hover-trigger-area mb-3 bg-light" (mouseenter)="onHoverTrigger()">
                 <div class="text-center p-4 border rounded">
-                  @if (activeDemos.hover) {
-                    <span>🖱️ Component loads immediately (no hover needed)</span>
-                  } @else {
-                    <span class="text-muted">🖱️ Enable Hover Demo first</span>
-                  }
+                  <span>🖱️ Component loads immediately (no hover needed)</span>
                 </div>
               </div>
 
-              @if (activeDemos.hover) {
-                <app-large-chart />
-              } @else {
-                <div class="placeholder-content">
-                  <div class="text-center p-3 border rounded text-muted">
-                    <span>👆 Click "Show Hover Demo" above to show component (loads immediately)</span>
-                  </div>
-                </div>
-              }
+              <app-large-chart />
             </div>
           </div>
         </div>
@@ -257,49 +174,24 @@
 {{'}'}}</code></pre>
             </div>
 
-            <button
-              class="btn btn-danger mb-3"
-              (click)="toggleDemo('viewport')">
-              {{ activeDemos.viewport ? 'Hide' : 'Show' }} Viewport Demo
-            </button>
-
             <div class="demo-container">
               <div class="mb-3">
-                @if (activeDemos.viewport) {
-                  <p class="small text-muted">All comments load immediately (no viewport triggers):</p>
-                } @else {
-                  <p class="small text-muted">Enable viewport demo to see immediate loading:</p>
-                }
+                <p class="small text-muted">All comments load immediately (no viewport triggers):</p>
                 <button class="btn btn-outline-danger btn-sm" (click)="scrollToViewport()">
                   📍 Scroll to Comments
                 </button>
               </div>
 
               <!-- Spacer to push content below fold -->
-              <div style="height: 400px;" class="d-flex align-items-center justify-content-center border rounded"
-                   [class.bg-light]="activeDemos.viewport"
-                   [class.bg-secondary]="!activeDemos.viewport">
+              <div style="height: 400px;" class="d-flex align-items-center justify-content-center border rounded bg-light">
                 <div class="text-center">
-                  @if (activeDemos.viewport) {
-                    <h5>📜 All comments loaded immediately</h5>
-                    <p class="text-muted">No viewport triggers - everything loads at once</p>
-                  } @else {
-                    <h5 class="text-muted">📜 Enable Viewport Demo first</h5>
-                    <p class="text-muted">Then see immediate loading (no viewport triggers)</p>
-                  }
+                  <h5>📜 All comments loaded immediately</h5>
+                  <p class="text-muted">No viewport triggers - everything loads at once</p>
                 </div>
               </div>
 
               <div class="viewport-target mt-4">
-                @if (activeDemos.viewport) {
-                  <app-viewport-comments />
-                } @else {
-                  <div class="placeholder-content">
-                    <div class="text-center p-4 border rounded text-muted">
-                      <span>👆 Click "Show Viewport Demo" above to show component (loads immediately)</span>
-                    </div>
-                  </div>
-                }
+                <app-viewport-comments />
               </div>
             </div>
           </div>
@@ -323,12 +215,6 @@
 &lt;app-heavy-component /&gt;</code></pre>
             </div>
 
-            <button
-              class="btn btn-dark mb-3"
-              (click)="toggleDemo('conditional')">
-              {{ activeDemos.conditional ? 'Hide' : 'Show' }} Conditional Demo
-            </button>
-
             <div class="demo-container">
               <div class="mb-3">
                 <div class="form-check form-switch">
@@ -337,27 +223,14 @@
                     type="checkbox"
                     id="conditionalToggle"
                     [checked]="showConditionalContent"
-                    [disabled]="!activeDemos.conditional"
                     (change)="toggleConditionalContent()">
                   <label class="form-check-label" for="conditionalToggle">
-                    @if (activeDemos.conditional) {
-                      Component loads immediately (showConditionalContent = {{ showConditionalContent }})
-                    } @else {
-                      Enable Conditional Demo first (showConditionalContent = {{ showConditionalContent }})
-                    }
+                    Component loads immediately (showConditionalContent = {{ showConditionalContent }})
                   </label>
                 </div>
               </div>
 
-              @if (activeDemos.conditional) {
-                <app-ads-widget />
-              } @else {
-                <div class="placeholder-content">
-                  <div class="text-center p-3 border rounded text-muted">
-                    <span>👆 Click "Show Conditional Demo" above to show component (loads immediately)</span>
-                  </div>
-                </div>
-              }
+              <app-ads-widget />
             </div>
           </div>
         </div>
