@@ -1,7 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
 
-/* Import Bootstrap CSS */
-@import 'bootstrap/dist/css/bootstrap.min.css';
+/* Bootstrap is now loaded via CDN in index.html */
 
 /* Custom styles for the defer demo app */
 body {
