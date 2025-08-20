@@ -46,18 +46,24 @@
               {{ activeDemos.idle ? 'Hide' : 'Show' }} Idle Demo
             </button>
 
-            @if (activeDemos.idle) {
-              <div class="demo-container">
-                @defer {
-                  <app-large-chart />
-                } @placeholder {
+            <div class="demo-container">
+              @defer (when activeDemos.idle) {
+                <app-large-chart />
+              } @placeholder {
+                @if (activeDemos.idle) {
                   <div class="placeholder-content">
                     <div class="loading-spinner me-2"></div>
                     <span>Will load when browser is idle...</span>
                   </div>
+                } @else {
+                  <div class="placeholder-content">
+                    <div class="text-muted">
+                      <span>👆 Click "Show Idle Demo" above to enable idle loading</span>
+                    </div>
+                  </div>
                 }
-              </div>
-            }
+              }
+            </div>
           </div>
         </div>
       </div>
@@ -86,18 +92,24 @@
               {{ activeDemos.immediate ? 'Hide' : 'Show' }} Immediate Demo
             </button>
 
-            @if (activeDemos.immediate) {
-              <div class="demo-container">
-                @defer (on immediate) {
-                  <app-comments />
-                } @placeholder {
+            <div class="demo-container">
+              @defer (when activeDemos.immediate; on immediate) {
+                <app-comments />
+              } @placeholder {
+                @if (activeDemos.immediate) {
                   <div class="placeholder-content">
                     <div class="loading-spinner me-2"></div>
                     <span>Loading immediately...</span>
                   </div>
+                } @else {
+                  <div class="placeholder-content">
+                    <div class="text-muted">
+                      <span>👆 Click "Show Immediate Demo" above to enable immediate loading</span>
+                    </div>
+                  </div>
                 }
-              </div>
-            }
+              }
+            </div>
           </div>
         </div>
       </div>
@@ -126,18 +138,24 @@
               {{ activeDemos.timer ? 'Hide' : 'Show' }} Timer Demo
             </button>
 
-            @if (activeDemos.timer) {
-              <div class="demo-container">
-                @defer (on timer(3s)) {
-                  <app-ads-widget />
-                } @placeholder {
+            <div class="demo-container">
+              @defer (when activeDemos.timer; on timer(3s)) {
+                <app-ads-widget />
+              } @placeholder {
+                @if (activeDemos.timer) {
                   <div class="placeholder-content">
                     <div class="loading-spinner me-2"></div>
                     <span>Will load in 3 seconds...</span>
                   </div>
+                } @else {
+                  <div class="placeholder-content">
+                    <div class="text-muted">
+                      <span>👆 Click "Show Timer Demo" above to enable timer loading</span>
+                    </div>
+                  </div>
                 }
-              </div>
-            }
+              }
+            </div>
           </div>
         </div>
       </div>
@@ -166,28 +184,37 @@
               {{ activeDemos.interaction ? 'Hide' : 'Show' }} Interaction Demo
             </button>
 
-            @if (activeDemos.interaction) {
-              <div class="demo-container">
-                <div class="mb-3">
-                  <button
-                    #interactionButton
-                    class="btn btn-outline-info"
-                    (click)="onInteractionTrigger()">
-                    🖱️ Click me to trigger loading
-                  </button>
-                </div>
+            <div class="demo-container">
+              <div class="mb-3">
+                <button
+                  #interactionButton
+                  class="btn"
+                  [class.btn-outline-info]="activeDemos.interaction"
+                  [class.btn-outline-secondary]="!activeDemos.interaction"
+                  [disabled]="!activeDemos.interaction"
+                  (click)="onInteractionTrigger()">
+                  🖱️ {{ activeDemos.interaction ? 'Click me to trigger loading' : 'Enable Interaction Demo first' }}
+                </button>
+              </div>
 
-                @defer (on interaction(interactionButton)) {
-                  <app-data-table />
-                } @placeholder {
+              @defer (when activeDemos.interaction; on interaction(interactionButton)) {
+                <app-data-table />
+              } @placeholder {
+                @if (activeDemos.interaction) {
                   <div class="placeholder-content">
                     <div class="text-center p-3 border rounded">
                       <span>👆 Click the button above to load content</span>
                     </div>
                   </div>
+                } @else {
+                  <div class="placeholder-content">
+                    <div class="text-center p-3 border rounded text-muted">
+                      <span>👆 Click "Show Interaction Demo" above to enable interaction loading</span>
+                    </div>
+                  </div>
                 }
-              </div>
-            }
+              }
+            </div>
           </div>
         </div>
       </div>
@@ -216,28 +243,40 @@
               {{ activeDemos.hover ? 'Hide' : 'Show' }} Hover Demo
             </button>
 
-            @if (activeDemos.hover) {
-              <div class="demo-container">
-                <div
-                  #hoverTarget
-                  class="hover-trigger-area mb-3"
-                  (mouseenter)="onHoverTrigger()">
-                  <div class="text-center p-4 border rounded bg-light">
+            <div class="demo-container">
+              <div
+                #hoverTarget
+                class="hover-trigger-area mb-3"
+                [class.bg-light]="activeDemos.hover"
+                [class.bg-secondary]="!activeDemos.hover"
+                (mouseenter)="onHoverTrigger()">
+                <div class="text-center p-4 border rounded">
+                  @if (activeDemos.hover) {
                     <span>🖱️ Hover over this area to trigger loading</span>
-                  </div>
+                  } @else {
+                    <span class="text-muted">🖱️ Enable Hover Demo first</span>
+                  }
                 </div>
+              </div>
 
-                @defer (on hover(hoverTarget)) {
-                  <app-large-chart />
-                } @placeholder {
+              @defer (when activeDemos.hover; on hover(hoverTarget)) {
+                <app-large-chart />
+              } @placeholder {
+                @if (activeDemos.hover) {
                   <div class="placeholder-content">
                     <div class="text-center p-3 border rounded">
                       <span>👆 Hover over the area above to load content</span>
                     </div>
                   </div>
+                } @else {
+                  <div class="placeholder-content">
+                    <div class="text-center p-3 border rounded text-muted">
+                      <span>👆 Click "Show Hover Demo" above to enable hover loading</span>
+                    </div>
+                  </div>
                 }
-              </div>
-            }
+              }
+            </div>
           </div>
         </div>
       </div>
@@ -268,36 +307,53 @@
               {{ activeDemos.viewport ? 'Hide' : 'Show' }} Viewport Demo
             </button>
 
-            @if (activeDemos.viewport) {
-              <div class="demo-container">
-                <div class="mb-3">
+            <div class="demo-container">
+              <div class="mb-3">
+                @if (activeDemos.viewport) {
                   <p class="small text-muted">Each comment row loads individually when it scrolls into view:</p>
-                  <button class="btn btn-outline-danger btn-sm" (click)="scrollToViewport()">
-                    📍 Scroll to Viewport Demo
-                  </button>
-                </div>
+                } @else {
+                  <p class="small text-muted">Enable viewport demo to see individual comment row loading:</p>
+                }
+                <button class="btn btn-outline-danger btn-sm" (click)="scrollToViewport()">
+                  📍 Scroll to Viewport Demo
+                </button>
+              </div>
 
-                <!-- Spacer to push content below fold -->
-                <div style="height: 400px;" class="d-flex align-items-center justify-content-center bg-light border rounded">
-                  <div class="text-center">
+              <!-- Spacer to push content below fold -->
+              <div style="height: 400px;" class="d-flex align-items-center justify-content-center border rounded"
+                   [class.bg-light]="activeDemos.viewport"
+                   [class.bg-secondary]="!activeDemos.viewport">
+                <div class="text-center">
+                  @if (activeDemos.viewport) {
                     <h5>📜 Scroll down to see individual comment rows load</h5>
                     <p class="text-muted">Each comment has its own viewport trigger</p>
-                  </div>
+                  } @else {
+                    <h5 class="text-muted">📜 Enable Viewport Demo first</h5>
+                    <p class="text-muted">Then scroll down to see viewport loading</p>
+                  }
                 </div>
+              </div>
 
-                <div #viewportTarget class="viewport-target mt-4">
-                  @defer (on viewport(viewportTarget)) {
-                    <app-viewport-comments />
-                  } @placeholder {
+              <div #viewportTarget class="viewport-target mt-4">
+                @defer (when activeDemos.viewport; on viewport(viewportTarget)) {
+                  <app-viewport-comments />
+                } @placeholder {
+                  @if (activeDemos.viewport) {
                     <div class="placeholder-content">
                       <div class="text-center p-4 border rounded bg-info text-white">
                         <span>📍 Viewport comments will load when this area enters the viewport</span>
                       </div>
                     </div>
+                  } @else {
+                    <div class="placeholder-content">
+                      <div class="text-center p-4 border rounded bg-secondary text-white">
+                        <span>📍 Enable Viewport Demo above to see viewport loading</span>
+                      </div>
+                    </div>
                   }
-                </div>
+                }
               </div>
-            }
+            </div>
           </div>
         </div>
       </div>
@@ -326,33 +382,44 @@
               {{ activeDemos.conditional ? 'Hide' : 'Show' }} Conditional Demo
             </button>
 
-            @if (activeDemos.conditional) {
-              <div class="demo-container">
-                <div class="mb-3">
-                  <div class="form-check form-switch">
-                    <input
-                      class="form-check-input"
-                      type="checkbox"
-                      id="conditionalToggle"
-                      [checked]="showConditionalContent"
-                      (change)="toggleConditionalContent()">
-                    <label class="form-check-label" for="conditionalToggle">
+            <div class="demo-container">
+              <div class="mb-3">
+                <div class="form-check form-switch">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="conditionalToggle"
+                    [checked]="showConditionalContent"
+                    [disabled]="!activeDemos.conditional"
+                    (change)="toggleConditionalContent()">
+                  <label class="form-check-label" for="conditionalToggle">
+                    @if (activeDemos.conditional) {
                       Enable conditional loading (showConditionalContent = {{ showConditionalContent }})
-                    </label>
-                  </div>
+                    } @else {
+                      Enable Conditional Demo first (showConditionalContent = {{ showConditionalContent }})
+                    }
+                  </label>
                 </div>
+              </div>
 
-                @defer (when showConditionalContent) {
-                  <app-ads-widget />
-                } @placeholder {
+              @defer (when activeDemos.conditional && showConditionalContent) {
+                <app-ads-widget />
+              } @placeholder {
+                @if (activeDemos.conditional) {
                   <div class="placeholder-content">
                     <div class="text-center p-3 border rounded">
                       <span>👆 Toggle the switch above to load content conditionally</span>
                     </div>
                   </div>
+                } @else {
+                  <div class="placeholder-content">
+                    <div class="text-center p-3 border rounded text-muted">
+                      <span>👆 Click "Show Conditional Demo" above to enable conditional loading</span>
+                    </div>
+                  </div>
                 }
-              </div>
-            }
+              }
+            </div>
           </div>
         </div>
       </div>
