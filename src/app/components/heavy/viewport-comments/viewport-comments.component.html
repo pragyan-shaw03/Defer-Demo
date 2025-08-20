@@ -1,61 +1,46 @@
 <!-- Viewport Comments Component - Each comment row loads when it enters viewport -->
 <div class="viewport-comments-container">
-  <h4>💬 Viewport Comments Demo</h4>
-  <p class="text-muted">Each comment row below loads individually when it scrolls into view.</p>
+  <h4>💬 Comments Demo (Non-Deferred)</h4>
+  <p class="text-muted">All comment rows load immediately without viewport triggers.</p>
 
-  <div class="alert alert-info">
-    ✅ Comment data generated - {{ comments.length }} comments ready for viewport loading
+  <div class="alert alert-warning">
+    ⚠️ All {{ comments.length }} comments loaded immediately - no lazy loading
   </div>
 
-  <!-- Comments list with individual viewport triggers -->
+  <!-- Comments list - all loaded immediately -->
   <div class="comments-list mt-3">
     @for (comment of comments; track comment.id) {
-      <div #commentRow class="comment-row-container mb-3">
-        @defer (on viewport(commentRow)) {
-          <div class="comment-item border rounded p-3 bg-white">
-            <div class="d-flex justify-content-between align-items-start">
-              <div class="flex-grow-1">
-                <div class="d-flex align-items-center mb-2">
-                  <div class="comment-avatar me-3">
-                    <div class="avatar-circle bg-primary text-white d-flex align-items-center justify-content-center">
-                      {{ comment.author.charAt(0) }}
-                    </div>
-                  </div>
-                  <div>
-                    <strong class="comment-author">{{ comment.author }}</strong>
-                    <div class="comment-meta">
-                      <small class="text-muted">{{ comment.timestamp | date:'MMM d, y' }}</small>
-                      <span class="mx-2">•</span>
-                      <small class="text-primary">👍 {{ comment.likes }} likes</small>
-                    </div>
+      <div class="comment-row-container mb-3">
+        <div class="comment-item border rounded p-3 bg-white">
+          <div class="d-flex justify-content-between align-items-start">
+            <div class="flex-grow-1">
+              <div class="d-flex align-items-center mb-2">
+                <div class="comment-avatar me-3">
+                  <div class="avatar-circle bg-primary text-white d-flex align-items-center justify-content-center">
+                    {{ comment.author.charAt(0) }}
                   </div>
                 </div>
-                <p class="comment-content mb-0">{{ comment.content }}</p>
+                <div>
+                  <strong class="comment-author">{{ comment.author }}</strong>
+                  <div class="comment-meta">
+                    <small class="text-muted">{{ comment.timestamp | date:'MMM d, y' }}</small>
+                    <span class="mx-2">•</span>
+                    <small class="text-primary">👍 {{ comment.likes }} likes</small>
+                  </div>
+                </div>
               </div>
+              <p class="comment-content mb-0">{{ comment.content }}</p>
             </div>
           </div>
-        } @placeholder {
-          <div class="comment-placeholder border rounded p-3 bg-light">
-            <div class="d-flex align-items-center">
-              <div class="placeholder-avatar me-3">
-                <div class="skeleton-avatar"></div>
-              </div>
-              <div class="flex-grow-1">
-                <div class="skeleton-text skeleton-name mb-2"></div>
-                <div class="skeleton-text skeleton-comment-line mb-1"></div>
-                <div class="skeleton-text skeleton-comment-line-short"></div>
-              </div>
-            </div>
-          </div>
-        }
+        </div>
       </div>
     }
   </div>
 
   <div class="mt-4">
-    <div class="alert alert-success">
-      <strong>🎯 Viewport Loading Demo:</strong> Scroll up and down to see individual comment rows load as they enter the viewport.
-      Each comment has its own &#64;defer block with viewport trigger.
+    <div class="alert alert-warning">
+      <strong>⚠️ Non-Deferred Version:</strong> All comment rows are loaded immediately without any viewport triggers.
+      This demonstrates the performance impact of loading everything at once.
     </div>
   </div>
 </div>
