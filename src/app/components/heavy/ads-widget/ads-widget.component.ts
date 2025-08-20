@@ -49,8 +49,8 @@ export class AdsWidgetComponent implements OnInit {
       'Start your journey to success today with our proven system.'
     ];
 
-    // Generate 200 ads to simulate heavy ad processing
-    for (let i = 0; i < 200; i++) {
+    // Generate 3000 ads to simulate very heavy ad processing
+    for (let i = 0; i < 3000; i++) {
       const impressions = Math.floor(Math.random() * 10000) + 1000;
       this.totalImpressions += impressions;
 
@@ -65,8 +65,11 @@ export class AdsWidgetComponent implements OnInit {
       });
     }
 
-    // Perform heavy ad targeting calculations
+    // Perform multiple heavy ad processing operations
     this.performAdTargeting();
+    this.performBidOptimization();
+    this.generateAudienceInsights();
+    this.createPerformanceModels();
   }
 
   private performAdTargeting() {
@@ -98,5 +101,46 @@ export class AdsWidgetComponent implements OnInit {
   onAdClick(ad: AdData) {
     console.log(`Ad clicked: ${ad.title}`);
     // Simulate ad click tracking
+  }
+
+  private performBidOptimization() {
+    // Simulate advanced bid optimization
+    this.ads.forEach(ad => {
+      for (let i = 0; i < 2000; i++) {
+        const bidScore = Math.random() * ad.ctr * Math.log(ad.impressions + 1);
+        ad.impressions = Math.floor(ad.impressions * (1 + bidScore / 10000));
+      }
+    });
+    console.log('Bid optimization completed for', this.ads.length, 'ads');
+  }
+
+  private generateAudienceInsights() {
+    // Generate audience insights
+    const insights = new Map<number, {segments: string[], score: number}>();
+
+    this.ads.forEach(ad => {
+      const segments = ['Tech', 'Fashion', 'Sports', 'Travel', 'Food'];
+      const adSegments = segments.slice(0, Math.floor(Math.random() * 3) + 1);
+      const score = Math.random() * 100;
+
+      insights.set(ad.id, {segments: adSegments, score});
+    });
+
+    console.log('Audience insights generated for', insights.size, 'ads');
+  }
+
+  private createPerformanceModels() {
+    // Create performance prediction models
+    const models = new Array<{adId: number, prediction: number, confidence: number}>();
+
+    this.ads.forEach(ad => {
+      for (let i = 0; i < 100; i++) {
+        const prediction = ad.impressions * (Math.random() * 0.4 + 0.8);
+        const confidence = Math.random() * 100;
+        models.push({adId: ad.id, prediction, confidence});
+      }
+    });
+
+    console.log('Performance models created:', models.length, 'predictions');
   }
 }
