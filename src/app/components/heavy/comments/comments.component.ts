@@ -40,7 +40,7 @@ export class CommentsComponent implements OnInit {
     ];
 
     // Generate 2000 comments with nested replies to simulate very heavy data
-    for (let i = 0; i < 200000; i++) {
+    for (let i = 0; i < 2000; i++) {
       const comment: Comment = {
         id: i + 1,
         author: authors[Math.floor(Math.random() * authors.length)],

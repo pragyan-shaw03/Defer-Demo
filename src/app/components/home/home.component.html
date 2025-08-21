@@ -108,14 +108,14 @@
           <div class="card-header bg-warning text-dark">
             <h5 class="card-title mb-0">
               <span class="badge bg-dark text-warning me-2">3</span>
-              on timer(3s)
+              on immediate (No Delay)
             </h5>
           </div>
           <div class="card-body">
             <p class="card-text small text-muted">{{ getTriggerDescription('timer') }}</p>
 
             <div class="code-block mb-3">
-              <pre><code>&#64;defer (on timer(3s)) {{'{'}}
+              <pre><code>&#64;defer (on immediate) {{'{'}}
   &lt;app-heavy-component /&gt;
 {{'}'}}</code></pre>
             </div>
@@ -123,17 +123,17 @@
             <button
               class="btn btn-warning mb-3"
               (click)="toggleDemo('timer')">
-              {{ activeDemos.timer ? 'Hide' : 'Show' }} Timer Demo
+              {{ activeDemos.timer ? 'Hide' : 'Show' }} Immediate Loading Demo
             </button>
 
             @if (activeDemos.timer) {
               <div class="demo-container">
-                @defer (on timer(3s)) {
+                @defer (on immediate) {
                   <app-ads-widget />
                 } @placeholder {
                   <div class="placeholder-content">
                     <div class="loading-spinner me-2"></div>
-                    <span>Will load in 3 seconds...</span>
+                    <span>Loading immediately...</span>
                   </div>
                 }
               </div>
