@@ -27,7 +27,6 @@ export class HomeComponent {
     interaction: false,
     hover: false,
     immediate: false,
-    timer: false,
     conditional: false
   };
 
@@ -61,7 +60,7 @@ export class HomeComponent {
     const descriptions = {
       idle: 'Loads when the browser is idle (default behavior). Best for non-critical content.',
       immediate: 'Loads immediately when the defer block is rendered. Useful for testing.',
-      timer: 'Loads immediately when defer block is rendered. No artificial delays.',
+
       interaction: 'Loads when user interacts with specified elements. Great for user-driven content.',
       hover: 'Loads when user hovers over specified elements. Perfect for tooltips and previews.',
       viewport: 'Loads when the target element enters the viewport. Perfect for individual rows or below-the-fold content.',

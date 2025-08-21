@@ -102,52 +102,14 @@
         </div>
       </div>
 
-      <!-- 3. On Timer -->
-      <div class="col-lg-6 mb-4">
-        <div class="card h-100 trigger-card">
-          <div class="card-header bg-warning text-dark">
-            <h5 class="card-title mb-0">
-              <span class="badge bg-dark text-warning me-2">3</span>
-              on immediate (No Delay)
-            </h5>
-          </div>
-          <div class="card-body">
-            <p class="card-text small text-muted">{{ getTriggerDescription('timer') }}</p>
 
-            <div class="code-block mb-3">
-              <pre><code>&#64;defer (on immediate) {{'{'}}
-  &lt;app-heavy-component /&gt;
-{{'}'}}</code></pre>
-            </div>
 
-            <button
-              class="btn btn-warning mb-3"
-              (click)="toggleDemo('timer')">
-              {{ activeDemos.timer ? 'Hide' : 'Show' }} Immediate Loading Demo
-            </button>
-
-            @if (activeDemos.timer) {
-              <div class="demo-container">
-                @defer (on immediate) {
-                  <app-ads-widget />
-                } @placeholder {
-                  <div class="placeholder-content">
-                    <div class="loading-spinner me-2"></div>
-                    <span>Loading immediately...</span>
-                  </div>
-                }
-              </div>
-            }
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. On Interaction -->
+      <!-- 3. On Interaction -->
       <div class="col-lg-6 mb-4">
         <div class="card h-100 trigger-card">
           <div class="card-header bg-info text-white">
             <h5 class="card-title mb-0">
-              <span class="badge bg-light text-info me-2">4</span>
+              <span class="badge bg-light text-info me-2">3</span>
               on interaction
             </h5>
           </div>
@@ -192,12 +154,12 @@
         </div>
       </div>
 
-      <!-- 5. On Hover -->
+      <!-- 4. On Hover -->
       <div class="col-lg-6 mb-4">
         <div class="card h-100 trigger-card">
           <div class="card-header bg-secondary text-white">
             <h5 class="card-title mb-0">
-              <span class="badge bg-light text-secondary me-2">5</span>
+              <span class="badge bg-light text-secondary me-2">4</span>
               on hover
             </h5>
           </div>
@@ -242,12 +204,12 @@
         </div>
       </div>
 
-      <!-- 6. On Viewport -->
+      <!-- 5. On Viewport -->
       <div class="col-lg-6 mb-4">
         <div class="card h-100 trigger-card">
           <div class="card-header bg-danger text-white">
             <h5 class="card-title mb-0">
-              <span class="badge bg-light text-danger me-2">6</span>
+              <span class="badge bg-light text-danger me-2">5</span>
               on viewport
             </h5>
           </div>
@@ -302,12 +264,12 @@
         </div>
       </div>
 
-      <!-- 7. When Condition -->
+      <!-- 6. When Condition -->
       <div class="col-lg-6 mb-4">
         <div class="card h-100 trigger-card">
           <div class="card-header bg-dark text-white">
             <h5 class="card-title mb-0">
-              <span class="badge bg-light text-dark me-2">7</span>
+              <span class="badge bg-light text-dark me-2">6</span>
               when condition
             </h5>
           </div>
